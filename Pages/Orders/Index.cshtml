@@ -1,0 +1,61 @@
+@page
+@model StorePro.Pages.Orders.IndexModel
+@{ ViewData["Title"] = "Orders"; ViewData["Active"] = "Orders"; }
+
+<div class="page-head">
+    <div class="page-icon">&#128722;</div>
+    <div><h1>Orders</h1><p>Create orders and track sales</p></div>
+</div>
+
+@if (Model.ErrorMessage != null)
+{
+    <div class="alert">@Model.ErrorMessage</div>
+}
+
+<section class="card">
+    <h2>Create Order</h2>
+    <p class="sub">Stock is checked and reduced automatically, inside a transaction</p>
+    <form method="post">
+        <div class="fields">
+            <div class="field">
+                <label asp-for="CustomerId">Customer <span class="req">*</span></label>
+                <select asp-for="CustomerId" asp-items="Model.CustomerOptions">
+                    <option value="0">-- Select customer --</option>
+                </select>
+            </div>
+            <div class="field">
+                <label asp-for="ProductId">Product <span class="req">*</span></label>
+                <select asp-for="ProductId" asp-items="Model.ProductOptions">
+                    <option value="0">-- Select product --</option>
+                </select>
+            </div>
+            <div class="field">
+                <label asp-for="Quantity">Quantity <span class="req">*</span></label>
+                <input asp-for="Quantity" type="number" min="1" />
+            </div>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Create Order</button>
+            <a asp-page="/Orders/Index" class="btn btn-ghost">Reset</a>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Orders List</h2>
+    <p class="sub">Showing @Model.Orders.Count order(s)</p>
+    <table>
+        <thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Total</th></tr></thead>
+        <tbody>
+        @foreach (var order in Model.Orders)
+        {
+            <tr>
+                <td>@order.OrderDate.ToString("dd MMM yyyy HH:mm")</td>
+                <td>@order.Customer?.CustomerName</td>
+                <td>@string.Join(", ", order.Items.Select(i => $"{i.Product?.Name} x {i.Quantity}"))</td>
+                <td>@order.TotalAmount.ToString("C")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
