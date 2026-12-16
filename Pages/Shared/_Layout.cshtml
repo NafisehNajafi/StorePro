@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - StorePro</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <a class="brand" asp-page="/Index"><span class="brand-icon">&#9635;</span> StorePro</a>
+        <nav>
+            <a asp-page="/Index" class="@(ViewData["Active"]?.ToString() == "Dashboard" ? "active" : "")">Dashboard</a>
+            <a asp-page="/Products/Index" class="@(ViewData["Active"]?.ToString() == "Products" ? "active" : "")">Products</a>
+            <a asp-page="/Orders/Index" class="@(ViewData["Active"]?.ToString() == "Orders" ? "active" : "")">Orders</a>
+            <a asp-page="/Customers/Index" class="@(ViewData["Active"]?.ToString() == "Customers" ? "active" : "")">Customers</a>
+            <a asp-page="/Reports/Index" class="@(ViewData["Active"]?.ToString() == "Reports" ? "active" : "")">Reports</a>
+            <a href="#" class="disabled">Settings</a>
+        </nav>
+        <div class="sidebar-foot">Manage your store<br />with confidence</div>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <form method="get" asp-page="/Products/Index" class="top-search">
+                <input type="search" name="search" placeholder="Search products..." />
+            </form>
+            <div class="user-chip"><span class="avatar">N</span> Nafiseh Najafi</div>
+        </header>
+        @if (TempData["Success"] is string success)
+        {
+            <div class="toast" role="status"><span class="toast-check">&#10003;</span> @success</div>
+        }
+        @RenderBody()
+        <footer class="footer">Built with ASP.NET Core Razor Pages, C# and SQL Server by Nafiseh Najafi</footer>
+    </main>
+</div>
+</body>
+</html>
