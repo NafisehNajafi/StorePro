@@ -1,0 +1,59 @@
+@page
+@model StorePro.Pages.Customers.IndexModel
+@{ ViewData["Title"] = "Customers"; ViewData["Active"] = "Customers"; }
+
+<div class="page-head">
+    <div class="page-icon">&#128101;</div>
+    <div><h1>Customers</h1><p>Add, edit and organise your customers</p></div>
+</div>
+
+<section class="card">
+    <h2>@(Model.IsEditing ? "Edit Customer" : "Create Customer")</h2>
+    <p class="sub">Customer details used for orders</p>
+    <form method="post" asp-page-handler="Save">
+        <input type="hidden" asp-for="Customer.Id" />
+        <div class="fields">
+            <div class="field">
+                <label asp-for="Customer.CustomerName">Customer name <span class="req">*</span></label>
+                <input asp-for="Customer.CustomerName" placeholder="e.g. Sara Smith" />
+                <span class="validation" asp-validation-for="Customer.CustomerName"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Customer.Email">Email <span class="req">*</span></label>
+                <input asp-for="Customer.Email" placeholder="e.g. sara@example.com" />
+                <span class="validation" asp-validation-for="Customer.Email"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Customer.Phone">Phone</label>
+                <input asp-for="Customer.Phone" placeholder="e.g. 07123456789" />
+            </div>
+        </div>
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">@(Model.IsEditing ? "Update Customer" : "Save Customer")</button>
+            <a asp-page="/Customers/Index" class="btn btn-ghost">Reset</a>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Customers List</h2>
+    <p class="sub">Showing @Model.Customers.Count customer(s)</p>
+    <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead>
+        <tbody>
+        @foreach (var customer in Model.Customers)
+        {
+            <tr>
+                <td>@customer.CustomerName</td><td>@customer.Email</td><td>@customer.Phone</td>
+                <td>
+                    <a class="btn btn-ghost btn-small" asp-page="/Customers/Index" asp-route-editId="@customer.Id">Edit</a>
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@customer.Id" style="display:inline"
+                          onsubmit="return confirm('Delete @customer.CustomerName?');">
+                        <button type="submit" class="btn btn-danger btn-small">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
