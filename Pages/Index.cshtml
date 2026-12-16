@@ -1,0 +1,55 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "Dashboard"; ViewData["Active"] = "Dashboard"; }
+
+<div class="page-head">
+    <div class="page-icon">&#8962;</div>
+    <div><h1>Dashboard</h1><p>Your store at a glance</p></div>
+</div>
+
+<div class="stats">
+    <div class="stat"><div class="label">Products</div><div class="value">@Model.ProductCount</div></div>
+    <div class="stat"><div class="label">Customers</div><div class="value">@Model.CustomerCount</div></div>
+    <div class="stat"><div class="label">Orders</div><div class="value">@Model.OrderCount</div></div>
+    <div class="stat"><div class="label">Total revenue</div><div class="value">@Model.TotalRevenue.ToString("C")</div></div>
+</div>
+
+<div class="grid-2">
+    <section class="card">
+        <h2>Low-stock alerts</h2>
+        <p class="sub">Active products with 10 units or fewer</p>
+        @if (Model.LowStock.Count == 0)
+        {
+            <p>All products are well stocked.</p>
+        }
+        else
+        {
+            <table>
+                <thead><tr><th>SKU</th><th>Product</th><th>Stock</th></tr></thead>
+                <tbody>
+                @foreach (var item in Model.LowStock)
+                {
+                    <tr><td>@item.Sku</td><td>@item.ProductName</td>
+                        <td><span class="badge badge-low">@item.Stock</span></td></tr>
+                }
+                </tbody>
+            </table>
+        }
+    </section>
+
+    <section class="card">
+        <h2>Recent orders</h2>
+        <p class="sub">Latest five orders</p>
+        <table>
+            <thead><tr><th>Date</th><th>Customer</th><th>Total</th></tr></thead>
+            <tbody>
+            @foreach (var order in Model.RecentOrders)
+            {
+                <tr><td>@order.OrderDate.ToString("dd MMM yyyy")</td>
+                    <td>@order.Customer?.CustomerName</td>
+                    <td>@order.TotalAmount.ToString("C")</td></tr>
+            }
+            </tbody>
+        </table>
+    </section>
+</div>
