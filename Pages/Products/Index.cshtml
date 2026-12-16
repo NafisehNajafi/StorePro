@@ -1,0 +1,109 @@
+@page
+@model StorePro.Pages.Products.IndexModel
+@{ ViewData["Title"] = "Products"; ViewData["Active"] = "Products"; }
+
+<div class="page-head">
+    <div class="page-icon">&#9635;</div>
+    <div>
+        <h1>Create &amp; Manage Products</h1>
+        <p>Add, edit and organise your products easily</p>
+    </div>
+</div>
+
+<section class="card">
+    <h2>@(Model.IsEditing ? "Edit Product" : "Create Product")</h2>
+    <p class="sub">Fill in the details to @(Model.IsEditing ? "update this" : "add a new") product</p>
+
+    <form method="post" asp-page-handler="Save">
+        <input type="hidden" asp-for="Product.Id" />
+        <div class="form-grid">
+            <div class="upload-box">
+                <div class="big">&#128247;</div>
+                <strong>Upload Product Image</strong>
+                <span>Drag &amp; drop or click to browse<br />JPG, PNG (Max 2MB)</span>
+            </div>
+            <div>
+                <div class="fields">
+                    <div class="field">
+                        <label asp-for="Product.Sku">Sku <span class="req">*</span></label>
+                        <input asp-for="Product.Sku" placeholder="e.g. P001" />
+                        <span class="validation" asp-validation-for="Product.Sku"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Product.Name">Name <span class="req">*</span></label>
+                        <input asp-for="Product.Name" placeholder="e.g. Coffee" />
+                        <span class="validation" asp-validation-for="Product.Name"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Product.Price">Price <span class="req">*</span></label>
+                        <input asp-for="Product.Price" type="number" step="0.01" min="0" />
+                        <span class="validation" asp-validation-for="Product.Price"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Product.Stock">Stock <span class="req">*</span></label>
+                        <input asp-for="Product.Stock" type="number" min="0" />
+                        <span class="validation" asp-validation-for="Product.Stock"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Product.IsActive">Status</label>
+                        <select asp-for="Product.IsActive">
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">
+                        @(Model.IsEditing ? "Update Product" : "Save Product")
+                    </button>
+                    <a asp-page="/Products/Index" class="btn btn-ghost">Reset</a>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <div class="list-head">
+        <div>
+            <h2>Products List</h2>
+            <p class="sub">Manage your product catalogue</p>
+        </div>
+        <form method="get" class="list-tools">
+            <input type="search" name="search" value="@Model.Search" placeholder="Search products..." />
+            <button type="submit" class="btn btn-ghost btn-small">Filter</button>
+            <a asp-page="/Products/Index" class="btn btn-primary btn-small">+ New Product</a>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+            <tr><th>SKU</th><th>Name</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var product in Model.Products)
+        {
+            <tr>
+                <td>@product.Sku</td>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("C")</td>
+                <td>@product.Stock</td>
+                <td>
+                    @if (product.IsActive)
+                    { <span class="badge badge-active">&#9679; Active</span> }
+                    else
+                    { <span class="badge badge-inactive">&#9679; Inactive</span> }
+                </td>
+                <td>
+                    <a class="btn btn-ghost btn-small" asp-page="/Products/Index" asp-route-editId="@product.Id">Edit</a>
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@product.Id" style="display:inline"
+                          onsubmit="return confirm('Delete @product.Name?');">
+                        <button type="submit" class="btn btn-danger btn-small">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <p class="sub">Showing @Model.Products.Count product(s)</p>
+</section>
