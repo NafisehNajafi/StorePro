@@ -1,0 +1,67 @@
+@page
+@model StorePro.Pages.Reports.IndexModel
+@{ ViewData["Title"] = "Reports"; ViewData["Active"] = "Reports"; }
+
+<div class="page-head">
+    <div class="page-icon">&#128202;</div>
+    <div><h1>Reports</h1><p>Sales insight from your store data</p></div>
+</div>
+
+<div class="grid-2">
+    <section class="card">
+        <h2>Sales by product</h2>
+        <p class="sub">Units sold and revenue per product</p>
+        <table>
+            <thead><tr><th>Product</th><th>Units</th><th>Revenue</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.SalesByProduct)
+            {
+                <tr><td>@row.ProductName</td><td>@row.UnitsSold</td><td>@row.Revenue.ToString("C")</td></tr>
+            }
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Monthly sales</h2>
+        <p class="sub">Orders and revenue per month</p>
+        <table>
+            <thead><tr><th>Month</th><th>Orders</th><th>Revenue</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.MonthlySales)
+            {
+                <tr><td>@row.Year-@row.Month.ToString("00")</td><td>@row.OrderCount</td><td>@row.Revenue.ToString("C")</td></tr>
+            }
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Top customers</h2>
+        <p class="sub">Customers by total spent</p>
+        <table>
+            <thead><tr><th>Customer</th><th>Orders</th><th>Total spent</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.TopCustomers)
+            {
+                <tr><td>@row.CustomerName</td><td>@row.OrderCount</td><td>@row.TotalSpent.ToString("C")</td></tr>
+            }
+            </tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Low stock</h2>
+        <p class="sub">Active products with 10 units or fewer</p>
+        <table>
+            <thead><tr><th>SKU</th><th>Product</th><th>Stock</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.LowStock)
+            {
+                <tr><td>@row.Sku</td><td>@row.ProductName</td>
+                    <td><span class="badge badge-low">@row.Stock</span></td></tr>
+            }
+            </tbody>
+        </table>
+    </section>
+</div>
